@@ -13,9 +13,6 @@ total_connections = 0
 
 
 async def handle_lifespan(scope: Scope, receive: Receive, send: Send) -> None:
-    """
-    Обробка lifespan подій (startup/shutdown)
-    """
     while True:
         message = await receive()
         print(f"Lifespan message received: {message}")
@@ -63,9 +60,6 @@ async def goodbye_endpoint(scope: Scope, receive: Receive, send: Send) -> None:
     await send(response_body)
 
 async def handle_http(scope: Scope, receive: Receive, send: Send) -> None:
-    """
-    Обробка HTTP-запитів і роутинг
-    """
     while True:
         message = await receive()
         print(f"HTTP message received: {message}")
